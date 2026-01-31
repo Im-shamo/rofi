@@ -78,10 +78,12 @@ run_cmd() {
 				i3-msg exit
 			elif [[ "$XDG_SESSION_DESKTOP" == 'plasma' ]]; then
 				qdbus org.kde.ksmserver /KSMServer logout 0 0 0
-			elif [[ $XDG_SESSION_DESKTOP == "qtile" ]]; then
+			elif [[ "$XDG_SESSION_DESKTOP" == "qtile" ]]; then
 				qtile cmd-obj -o cmd -f shutdown
-			elif [[ $XDG_SESSION_DESKTOP == "Hyprland" ]]; then
+			elif [[ "$XDG_SESSION_DESKTOP" == "Hyprland" ]]; then
 				hyprctl dispatch exit
+			elif [[ "$XDG_SESSION_DESKTOP" == "sway" ]]; then
+                swaymsg exit
 			fi
 		fi
 	else
